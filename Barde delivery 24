@@ -1,0 +1,54 @@
+# Barde-delivery-24-
+https://github.com/sunan-account/BardeDelivery24
+import React, { useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Linking, Alert } from "react-native";
+
+export default function App() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [item, setItem] = useState("");
+  const [location, setLocation] = useState("");
+
+  const whatsappNumber = "2349037205015";
+
+  const sendOrder = () => {
+    if (!name || !phone || !item || !location) {
+      Alert.alert("Error", "Don Allah cika dukkan bayanai");
+      return;
+    }
+
+    const message =
+      `🚚 Barde Ride Order\n\n` +
+      `Name: ${name}\n` +
+      `Phone: ${phone}\n` +
+      `Item: ${item}\n` +
+      `Location: ${location}`;
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    Linking.openURL(url);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Barde Ride 🚚</Text>
+
+      <TextInput placeholder="Name" style={styles.input} onChangeText={setName} />
+      <TextInput placeholder="Phone" style={styles.input} onChangeText={setPhone} />
+      <TextInput placeholder="Item" style={styles.input} onChangeText={setItem} />
+      <TextInput placeholder="Location" style={styles.input} onChangeText={setLocation} />
+
+      <TouchableOpacity style={styles.button} onPress={sendOrder}>
+        <Text style={styles.buttonText}>Send on WhatsApp</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: "center", padding: 20, backgroundColor: "#f2f2f2" },
+  title: { fontSize: 28, fontWeight: "bold", textAlign: "center", marginBottom: 20, color: "green" },
+  input: { backgroundColor: "#fff", padding: 12, marginBottom: 10, borderRadius: 8, borderWidth: 1 },
+  button: { backgroundColor: "green", padding: 15, borderRadius: 8, marginTop: 10 },
+  buttonText: { color: "#fff", textAlign: "center", fontWeight: "bold" }
+});
